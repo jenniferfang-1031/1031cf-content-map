@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-11-20T18:47:23.467Z",
+ "updated": "2026-12-03T19:38:32.964Z",
  "author": "Jennifer",
  "statuses": [
   {
@@ -779,6 +779,20 @@
    "cluster": "Company",
    "tier": "",
    "offFlags": []
+  },
+  "/to-defer-capital-gains-taxes-consider-a-721-exchange/": {
+   "comments": [],
+   "delc": [],
+   "f": {
+    "cluster": "2026-12-03T19:38:32.964Z"
+   },
+   "status": "",
+   "labels": [],
+   "target": "",
+   "cluster": "Press Mentions",
+   "tier": "",
+   "offFlags": [],
+   "updated": "2026-12-03T19:38:32.964Z"
   }
  },
  "live": {
