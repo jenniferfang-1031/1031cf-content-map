@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-07T21:33:34.791Z",
+ "updated": "2026-12-07T21:36:27.477Z",
  "author": "Jennifer",
  "statuses": [
   {
@@ -320,11 +320,11 @@
    "comments": [],
    "delc": [],
    "f": {
-    "status": "2026-08-27T23:29:06.456Z",
+    "status": "2026-12-07T21:33:50.824Z",
     "offFlags": "2026-08-27T23:29:13.459Z"
    },
-   "updated": "2026-08-27T23:29:13.459Z",
-   "status": "todo",
+   "updated": "2026-12-07T21:33:50.824Z",
+   "status": "",
    "labels": [],
    "target": "",
    "cluster": "",
@@ -532,11 +532,11 @@
     "23e4ac0c-ea3a-4080-938d-9233b8e7f037"
    ],
    "f": {
-    "status": "2026-11-05T23:03:48.592Z",
+    "status": "2026-12-07T21:34:03.064Z",
     "cluster": "2026-12-07T21:33:34.791Z"
    },
-   "updated": "2026-12-07T21:33:34.791Z",
-   "status": "todo",
+   "updated": "2026-12-07T21:34:03.064Z",
+   "status": "",
    "labels": [],
    "target": "",
    "cluster": "1031 Exchange",
@@ -801,13 +801,13 @@
    "f": {
     "cluster": "2026-12-03T19:38:46.057Z"
    },
+   "updated": "2026-12-03T19:38:46.057Z",
    "status": "",
    "labels": [],
    "target": "",
    "cluster": "Press Mentions",
    "tier": "",
-   "offFlags": [],
-   "updated": "2026-12-03T19:38:46.057Z"
+   "offFlags": []
   }
  },
  "live": {
@@ -1223,7 +1223,7 @@
   {
    "id": "b1dcb79d-fb18-4ee2-8efb-69b953e940ac",
    "created": "2026-11-05T23:05:01.105Z",
-   "u": "2026-11-16T23:45:10.736Z",
+   "u": "2026-12-07T21:36:27.476Z",
    "bucket": "sched",
    "kind": "blog",
    "date": "2026-11-16",
@@ -1237,8 +1237,8 @@
    "kd": 20,
    "prompts": "Can You Do a 1031 Exchange on a Primary Residence?\nHow Do You Convert a Primary Home Into a 1031 Property?",
    "gdoc": "https://docs.google.com/document/d/19gP9aNLVSvQHmkbeifkmGXnZDwdMWVM7gS_o7n1kvlQ/edit?tab=t.li76zp3xt5ib",
-   "url": "",
-   "oldurl": "https://www.1031crowdfunding.com/converting-1031-exchange-to-principal-residence/",
+   "url": "/1031-exchange-primary-residence/",
+   "oldurl": "/converting-1031-exchange-to-principal-residence/",
    "lastpub": "2025-08-01"
   }
  ],
