@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-03T19:38:32.964Z",
+ "updated": "2026-12-07T21:33:34.791Z",
  "author": "Jennifer",
  "statuses": [
   {
@@ -532,13 +532,14 @@
     "23e4ac0c-ea3a-4080-938d-9233b8e7f037"
    ],
    "f": {
-    "status": "2026-11-05T23:03:48.592Z"
+    "status": "2026-11-05T23:03:48.592Z",
+    "cluster": "2026-12-07T21:33:34.791Z"
    },
-   "updated": "2026-11-05T23:12:33.340Z",
+   "updated": "2026-12-07T21:33:34.791Z",
    "status": "todo",
    "labels": [],
    "target": "",
-   "cluster": "",
+   "cluster": "1031 Exchange",
    "tier": "",
    "offFlags": []
   },
@@ -786,13 +787,27 @@
    "f": {
     "cluster": "2026-12-03T19:38:32.964Z"
    },
+   "updated": "2026-12-03T19:38:32.964Z",
+   "status": "",
+   "labels": [],
+   "target": "",
+   "cluster": "Press Mentions",
+   "tier": "",
+   "offFlags": []
+  },
+  "/what-the-future-of-721-upreit-products-means-for-real-estate-investing/": {
+   "comments": [],
+   "delc": [],
+   "f": {
+    "cluster": "2026-12-03T19:38:46.057Z"
+   },
    "status": "",
    "labels": [],
    "target": "",
    "cluster": "Press Mentions",
    "tier": "",
    "offFlags": [],
-   "updated": "2026-12-03T19:38:32.964Z"
+   "updated": "2026-12-03T19:38:46.057Z"
   }
  },
  "live": {
