@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-07T21:36:27.477Z",
+ "updated": "2026-12-07T23:00:05.307Z",
  "author": "Jennifer",
  "statuses": [
   {
@@ -808,6 +808,20 @@
    "cluster": "Press Mentions",
    "tier": "",
    "offFlags": []
+  },
+  "/1031-exchange-primary-residence/": {
+   "comments": [],
+   "delc": [],
+   "f": {
+    "status": "2026-12-07T23:00:05.306Z"
+   },
+   "status": "published",
+   "labels": [],
+   "target": "",
+   "cluster": "",
+   "tier": "",
+   "offFlags": [],
+   "updated": "2026-12-07T23:00:05.306Z"
   }
  },
  "live": {
