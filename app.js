@@ -436,7 +436,8 @@ function tipHTML(p) {
   if (!g && p.pkw_stale && !p.no_metrics) extra.push('SEMrush values carried from Aug 3 (no GSC data for this page).');
   if (p.tier === 'redirect') extra.push('301 → ' + p.redirects_to);
   if (statusChanged(p)) extra.push('Redirect status changed by you (' + (liveOverride(p.path) === 'redirect' ? 'now redirects' : 'marked live') + ').');
-  else if (inspChanged(p)) extra.push(inspOverride(p.path) === 'redirect' ? 'Google reports this URL as a redirect (URL Inspection, ' + esc((GSC.cache.inspect[p.path].at || '').slice(0, 10)) + ').' : 'Google reports this URL as live again (URL Inspection).');
+  else if (inspChanged(p)) extra.push(inspOverride(p.path) === 'redirect' ? 'Google reports this URL as a redirect (URL Inspection, ' + esc(gDay(GSC.cache.inspect[p.path]) || (GSC.cache.inspect[p.path].at || '').slice(0, 10)) + ').' : 'Google fetched this URL after the last crawl (' + esc(gDay(GSC.cache.inspect[p.path])) + ') and found it live again.');
+  else if (p.tier === 'redirect' && gscRedirState(p.path) === 'pending') extra.push('Google has not processed this redirect yet — its index still holds the old URL' + (gDay(GSC.cache.inspect[p.path]) ? ' (last fetched ' + esc(gDay(GSC.cache.inspect[p.path])) + ')' : '') + '.');
   if (e.target) extra.push('Target: ' + esc(e.target));
   return '<div class="t">' + esc(p.label) + '</div><table>' + rows + '</table>' +
     (extra.length ? '<div class="stale">' + extra.map(x => x).join('<br>') + '</div>' : '');
@@ -523,6 +524,7 @@ function redirToolbar() {  // Redirects — independent state
       '<option value="issues" ' + (RDF.flag === 'issues' ? 'selected' : '') + '>⚠ Chains / loops / dead ends</option>' +
       '<option value="imps" ' + (RDF.flag === 'imps' ? 'selected' : '') + '>Still earning impressions</option>' +
       '<option value="gscok" ' + (RDF.flag === 'gscok' ? 'selected' : '') + '>GSC-verified</option>' +
+      '<option value="pending" ' + (RDF.flag === 'pending' ? 'selected' : '') + '>Google hasn\'t processed yet</option>' +
       '<option value="disagree" ' + (RDF.flag === 'disagree' ? 'selected' : '') + '>Google disagrees (live?)</option>' +
       '<option value="soft" ' + (RDF.flag === 'soft' ? 'selected' : '') + '>Soft-404 (to listing pages)</option>' +
       '<option value="sitemap" ' + (RDF.flag === 'sitemap' ? 'selected' : '') + '>Still in sitemap</option></select>' +
@@ -679,7 +681,7 @@ function viewInsights() {
       .sort((a, b) => gm(b.path).imps - gm(a.path).imps);
     const disagree = DATA.pages.filter(p => inspChanged(p));
     html += '<h2 style="font-size:16px;margin:22px 0 10px">From Search Console <span class="mini">(pulled ' + esc((GSC.cache.fetched || '').slice(0, 10)) + ', last 90 days — recomputed on every Refresh)</span></h2>';
-    if (disagree.length) html += '<div class="insight serious"><span class="sev">serious</span><h3>Google disagrees with the crawl on ' + disagree.length + ' URLs</h3><p>URL Inspection reports a different live/redirect status than the last crawl — the board follows Google until the next crawl confirms.</p><ul>' + disagree.slice(0, 12).map(p => '<li>' + esc(p.path) + ' — Google: ' + esc(inspOverride(p.path)) + '</li>').join('') + '</ul></div>';
+    if (disagree.length) html += '<div class="insight serious"><span class="sev">serious</span><h3>Google disagrees with the crawl on ' + disagree.length + ' URLs</h3><p>Google fetched these URLs after the last crawl and saw a different live/redirect status — the board follows Google until the next crawl confirms.</p><ul>' + disagree.slice(0, 12).map(p => '<li>' + esc(p.path) + ' — Google: ' + esc(inspOverride(p.path)) + '</li>').join('') + '</ul></div>';
     if (stillEarning.length) html += '<div class="insight warning"><span class="sev">warning</span><h3>' + stillEarning.length + ' redirected URLs still earned impressions</h3><p>Google is still showing the old URLs in results — normal for a few weeks after a 301; worth a look if it persists.</p><ul>' + stillEarning.slice(0, 10).map(p => '<li>' + esc(p.path) + ' — ' + fmt(gm(p.path).imps) + ' imps</li>').join('') + '</ul></div>';
     if (unknown.length) html += '<div class="insight warning"><span class="sev">warning</span><h3>' + unknown.length + ' URLs earn impressions but are not in the inventory</h3><p>Pages Google ranks that the sitemap crawl never saw — new pages, parameters, or strays worth checking.</p><ul>' + unknown.slice(0, 10).map(path => '<li>' + esc(path) + ' — ' + fmt(GSC.cache.pages[path].imps) + ' imps</li>').join('') + '</ul></div>';
     if (zeroClick.length) html += '<div class="insight info"><span class="sev">info</span><h3>' + zeroClick.length + ' pages with heavy impressions and almost no clicks</h3><p>CTR under 0.5% on 500+ impressions — title/meta rewrites are the usual fix.</p><ul>' + zeroClick.slice(0, 10).map(p => '<li>' + esc(p.path) + ' — ' + fmt(gm(p.path).imps) + ' imps, ' + fmt(gm(p.path).clicks) + ' clicks</li>').join('') + '</ul></div>';
@@ -744,7 +746,8 @@ function viewRedirects() {
       if (RDF.flag === 'issues') return a.chain || a.loop || a.dead;
       if (RDF.flag === 'imps') return gm(r.old) && gm(r.old).imps > 0;
       if (RDF.flag === 'gscok') return r.gsc || (insp[r.old] && insp[r.old].state === 'redirect');
-      if (RDF.flag === 'disagree') return insp[r.old] && insp[r.old].state === 'live';
+      if (RDF.flag === 'disagree') return gscRedirState(r.old) === 'disagree';
+      if (RDF.flag === 'pending') return gscRedirState(r.old) === 'pending';
       if (RDF.flag === 'soft') return r.to_listing;
       if (RDF.flag === 'sitemap') return r.in_sitemap;
       return true;
@@ -770,7 +773,7 @@ function viewRedirects() {
       (a.chain ? '<span class="badge soft" title="' + esc(a.hops.join(' → ')) + '">chain ×' + (a.hops.length - 1) + '</span> ' : '') +
       (a.dead ? '<span class="badge soft" title="final destination returns 404">dead end</span> ' : '');
   };
-  return '<p class="intro">Every verified redirect: <b>' + DATA.redirects.length + '</b> confirmed by the ' + esc(DATA.stats.crawl_date) + ' crawl' + (gscRows.length ? ', <b>' + gscRows.length + '</b> newly detected by Google (URL Inspection)' : '') + (manual.length ? ', <b>' + manual.length + '</b> marked by you' : '') + '.' + (Object.keys(insp).length ? ' Every Refresh re-verifies against Google\'s own index (GSC ✓ = Google confirms; "GSC: live?" = Google disagrees with the crawl; an impressions badge = the old URL is still earning impressions). Chains, loops and dead ends are checked on every render.' : ' Connect GSC and each Refresh will verify these against Google\'s own index automatically.') + '</p>' +
+  return '<p class="intro">Every verified redirect: <b>' + DATA.redirects.length + '</b> confirmed by the ' + esc(DATA.stats.crawl_date) + ' crawl' + (gscRows.length ? ', <b>' + gscRows.length + '</b> newly detected by Google (URL Inspection)' : '') + (manual.length ? ', <b>' + manual.length + '</b> marked by you' : '') + '.' + (Object.keys(insp).length ? ' Every Refresh re-verifies against Google\'s own index (GSC ✓ = Google confirms; "GSC: pending" = Google has not re-fetched the old URL since the 301; "GSC: live?" = Google fetched it after the crawl and found it live; an impressions badge = the old URL is still earning impressions). Chains, loops and dead ends are checked on every render.' : ' Connect GSC and each Refresh will verify these against Google\'s own index automatically.') + '</p>' +
     redirToolbar() + strip +
     '<div class="tablewrap"><table class="grid"><thead><tr>' +
     mkTh('redirects', 'old', 'Old slug') + mkTh('redirects', 'to', 'Redirects to') + mkTh('redirects', 'cat', 'Cluster') +
@@ -788,7 +791,8 @@ function viewRedirects() {
       (r.manual ? '<span class="badge tier-redirect" title="marked by you, not yet verified by a crawl">yours · ' + esc((r.at || '').slice(0, 10)) + '</span> ' : '') +
       (r.gsc ? '<span class="badge tier-pillar" title="URL Inspection: Google itself reports this URL as a redirect">GSC ✓ · ' + esc((r.at || '').slice(0, 10)) + '</span> ' : '') +
       (!r.gsc && insp[r.old] && insp[r.old].state === 'redirect' ? '<span class="badge tier-pillar" title="URL Inspection confirms Google sees the redirect">GSC ✓</span> ' : '') +
-      (!r.gsc && insp[r.old] && insp[r.old].state === 'live' ? '<span class="badge soft" title="URL Inspection: Google reports this URL as LIVE, not redirecting — check it">GSC: live?</span> ' : '') +
+      (!r.gsc && gscRedirState(r.old) === 'disagree' ? '<span class="badge soft" title="URL Inspection: Google fetched this URL AFTER the last crawl and found it live, not redirecting — check it">GSC: live?</span> ' : '') +
+      (!r.gsc && gscRedirState(r.old) === 'pending' ? '<span class="badge sm" title="The redirect is verified by the crawl. Google has not re-fetched the old URL yet' + (gDay(insp[r.old]) ? ' (its last fetch was ' + esc(gDay(insp[r.old])) + ')' : '') + ', so its index still shows the old page — normal for days to weeks after a 301.">GSC: pending</span> ' : '') +
       (gm(r.old) && gm(r.old).imps > 0 && !(GSC.cache && GSC.cache.pages) ? '<span class="badge sm">' + fmt(gm(r.old).imps) + ' imps</span>' : '') + '</td></tr>').join('') +
     '</tbody></table></div>' +
     (Object.entries(ANN.live).filter(([path, v]) => v.s === 'live' && PAGE[path] && PAGE[path].tier === 'redirect').length ? '<h3 style="font-size:14px;margin:16px 0 6px">Marked live by you (build says redirect)</h3>' + Object.entries(ANN.live).filter(([path, v]) => v.s === 'live' && PAGE[path] && PAGE[path].tier === 'redirect').map(([path]) => '<div class="u" style="font-size:13px"><span class="tag live">LIVE (yours)</span> <a href="#" data-open="' + esc(path) + '">' + esc(path) + '</a></div>').join('') : '');
@@ -1009,12 +1013,37 @@ function gm(path) {
   return (GSC.cache && GSC.cache.pages && GSC.cache.pages[path]) || null;
 }
 /* Google's own view of a URL (URL Inspection), only when fresher than the build crawl */
+/* When the last crawl ran. A date-only stamp counts as the END of that day, so a same-day tie goes to the crawl. */
+function crawlTime() {
+  const st = (DATA && DATA.stats) || {};
+  const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC$/.exec(st.generated || '');
+  if (m) return Date.parse(m[1] + 'T' + m[2] + ':00Z');
+  return st.crawl_date ? Date.parse(st.crawl_date + 'T23:59:59Z') : 0;
+}
+/* URL Inspection describes GOOGLE'S LAST FETCH of the URL (i.gc = lastCrawlTime), not the moment we asked (i.at).
+   "Submitted and indexed" on a URL we just saw 301 only means Google has not re-fetched it yet — so Google's
+   verdict outranks our own crawl only when Google fetched the URL AFTER the crawl did. (Until 11/23 this compared
+   i.at, which is always "today", and a stale index entry kept real redirects in the live tiers.) */
 function inspOverride(path) {
   const i = GSC.cache && GSC.cache.inspect && GSC.cache.inspect[path];
   if (!i || !i.state) return '';
-  if (DATA && DATA.stats && DATA.stats.crawl_date && (i.at || '').slice(0, 10) < DATA.stats.crawl_date) return '';
-  return i.state === 'redirect' || i.state === 'live' ? i.state : '';
+  const ct = crawlTime();
+  if (i.gc) return (i.state === 'redirect' || i.state === 'live') && Date.parse(i.gc) > ct ? i.state : '';
+  // record without Google's fetch time: it may still PROMOTE a page to redirect (a 301 shipped after the crawl),
+  // but an "indexed" verdict never demotes a redirect the crawl saw with its own eyes
+  return i.state === 'redirect' && Date.parse(i.at || 0) > ct ? 'redirect' : '';
 }
+/* How Google's record relates to a crawl-verified redirect: 'ok' = Google sees the redirect; 'pending' = Google still
+   holds the old URL from a fetch that predates our crawl (normal lag after a 301); 'disagree' = Google fetched it
+   after our crawl and found it live. */
+function gscRedirState(path) {
+  const i = GSC.cache && GSC.cache.inspect && GSC.cache.inspect[path];
+  if (!i || !i.state) return '';
+  if (i.state === 'redirect') return 'ok';
+  if (i.state !== 'live') return '';
+  return i.gc && Date.parse(i.gc) > crawlTime() ? 'disagree' : 'pending';
+}
+const gDay = i => (i && i.gc ? String(i.gc).slice(0, 10) : '');
 async function gscApi(path, body) {
   const base = path.startsWith('v1/') ? 'https://searchconsole.googleapis.com/' : 'https://searchconsole.googleapis.com/webmasters/v3/';
   const r = await fetch(base + path, {
@@ -1129,7 +1158,8 @@ async function gscInspect() {
         const res = await gscApi('v1/urlInspection/index:inspect', {
           inspectionUrl: 'https://www.1031crowdfunding.com' + path, siteUrl: GSC.cfg.property });
         const s = inspState(res);
-        insp[path] = { state: s, cov: ((res.inspectionResult || {}).indexStatusResult || {}).coverageState || '', at: nowISO() };
+        const isr = (res.inspectionResult || {}).indexStatusResult || {};
+        insp[path] = { state: s, cov: isr.coverageState || '', at: nowISO(), gc: isr.lastCrawlTime || '' };
         done++;
       } catch (e) {
         if (/429|403|401|quota/i.test(e.message || '')) break;   // quota/auth — stop this worker
@@ -1362,7 +1392,7 @@ function openDrawer(path) {
       const lo = liveOverride(path);
       const io = inspOverride(path);
       const iRec = GSC.cache && GSC.cache.inspect && GSC.cache.inspect[path];
-      const iNote = iRec ? ' Google (' + esc((iRec.at || '').slice(0, 10)) + '): ' + esc(iRec.cov || iRec.state) + '.' : '';
+      const iNote = iRec ? ' Google (checked ' + esc((iRec.at || '').slice(0, 10)) + (gDay(iRec) ? ', its last fetch ' + esc(gDay(iRec)) : '') + '): ' + esc(iRec.cov || iRec.state) + (p.tier === 'redirect' && gscRedirState(path) === 'pending' ? ' — not re-fetched since the redirect shipped' : '') + '.' : '';
       if (p.tier === 'redirect') return '<p class="mini">Verified redirect → <b>' + esc(p.redirects_to || '') + '</b>' + (lo === 'live' ? ' — <b>you marked it live</b>.' : '') + iNote + '</p><button class="btn sub" id="d-live">' + (lo === 'live' ? 'Use build value (redirect)' : 'Mark as live (build is wrong / page restored)') + '</button>';
       let msg = 'Crawled live (200, index,follow) on ' + esc(DATA.stats.crawl_date) + '.';
       if (lo === 'redirect') {
