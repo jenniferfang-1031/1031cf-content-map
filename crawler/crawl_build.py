@@ -25,15 +25,18 @@ NOW = datetime.datetime.now(datetime.timezone.utc)
 TODAY = NOW.strftime('%Y-%m-%d')
 STAMP = NOW.strftime('%Y-%m-%d %H:%M UTC')
 
-def http(url, follow=False, timeout=20):
-    """GET url. Returns (status, location_or_None, body_first_60kb_or_None)."""
+def http(url, follow=False, timeout=20, limit=60000):
+    """GET url. Returns (status, location_or_None, body_or_None).
+    Page fetches read only the first 60 KB (enough for <head>). Sitemaps MUST pass limit=None:
+    post-sitemap.xml is ~108 KB and lists the newest posts LAST, so a 60 KB read silently
+    dropped every recently published page (bug found 2026-12-07)."""
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *a, **k): return None
     opener = urllib.request.build_opener() if follow else urllib.request.build_opener(NoRedirect)
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,*/*'})
     try:
         with opener.open(req, timeout=timeout) as r:
-            return r.status, None, r.read(60000).decode('utf-8', 'replace')
+            return r.status, None, (r.read(limit) if limit else r.read()).decode('utf-8', 'replace')
     except urllib.error.HTTPError as e:
         loc = e.headers.get('Location') if e.code in (301, 302, 303, 307, 308) else None
         return e.code, loc, None
@@ -54,7 +57,7 @@ def to_path(u, base_path='/'):
 # ---------------- 1. sitemap union ----------------
 def get_sitemap_paths():
     paths = set()
-    st, _, body = http(BASE + '/sitemap_index.xml', follow=True)
+    st, _, body = http(BASE + '/sitemap_index.xml', follow=True, limit=None)
     if st != 200 or not body:
         return None
     children = re.findall(r'<loc>\s*([^<]+?)\s*</loc>', body)
@@ -65,11 +68,16 @@ def get_sitemap_paths():
             if p: paths.add(p)
         return paths
     for cu in child_urls:
-        st2, _, b2 = http(cu if cu.startswith('http') else BASE + cu, follow=True)
+        st2, _, b2 = http(cu if cu.startswith('http') else BASE + cu, follow=True, limit=None, timeout=40)
         if st2 == 200 and b2:
+            n0 = len(paths)
             for u in re.findall(r'<loc>\s*([^<]+?)\s*</loc>', b2):
                 p = to_path(u)
                 if p: paths.add(p)
+            complete = '</urlset>' in b2[-200:]
+            print('  sitemap %s: %d URLs%s' % (cu.rsplit('/', 1)[-1], len(paths) - n0, '' if complete else '  ⚠ INCOMPLETE (no closing </urlset>)'))
+        else:
+            print('  ⚠ sitemap %s: could not fetch (status %s) — its pages rely on the carried inventory this run' % (cu.rsplit('/', 1)[-1], st2))
     return paths
 
 # ---------------- 2. sweep ----------------
@@ -256,6 +264,24 @@ def main():
     with ThreadPoolExecutor(max_workers=6) as ex:
         for path, rec in ex.map(sweep_one, inventory):
             results[path] = rec
+    # Second pass: a redirect whose destination is in neither the sitemap nor the prior inventory.
+    # Sweep those too, so the page a 301 lands on always joins the board (up to 3 hops of new URLs).
+    # Skipped on purpose: archive/listing destinations (never board pages) and slash-less hops
+    # (WordPress 301s those to the slash form, which is what gets swept instead).
+    skip_dest = re.compile(r'^/(category|tag|author|page|wp-[a-z]+|feed)/|\.[a-z0-9]{2,5}$', re.I)
+    for _ in range(3):
+        extra = set()
+        for r in results.values():
+            dd = r.get('d')
+            if not dd or skip_dest.search(dd): continue
+            if not dd.endswith('/'): dd += '/'
+            if dd not in results: extra.add(dd)
+        extra = sorted(extra)
+        if not extra: break
+        print('following %d redirect destinations not in the inventory: %s' % (len(extra), ', '.join(extra[:8])))
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for path, rec in ex.map(sweep_one, extra):
+                results[path] = rec
     errors = [p for p, r in results.items() if r['s'] == 0]
     prev_live_err = [p for p in prev_live if results.get(p, {}).get('s') == 0]
     if prev_live and len(prev_live_err) / len(prev_live) > 0.15:
