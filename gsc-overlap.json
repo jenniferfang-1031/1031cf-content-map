@@ -1,6 +1,6 @@
 {
  "note": "Machine-written by the app after each GSC pull. Read by the weekly Claude report. Public like the rest of the repo.",
- "fetched": "2026-12-07T20:57:58.821Z",
+ "fetched": "2026-12-07T22:58:13.119Z",
  "range": "2026-09-06 → 2026-12-05",
  "property": "sc-domain:1031crowdfunding.com",
  "totalRows": 33135,
@@ -994,8 +994,8 @@
      "imps": 8,
      "clicks": 0,
      "pos": 32.5,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-2-year-rule/",
@@ -2021,7 +2021,7 @@
      "clicks": 0,
      "pos": 65,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/tips-for-selecting-1031-investment-properties-2/",
@@ -2146,8 +2146,8 @@
      "imps": 297,
      "clicks": 0,
      "pos": 28.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -2166,7 +2166,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 530
   },
@@ -2288,8 +2288,8 @@
      "imps": 53,
      "clicks": 0,
      "pos": 85.5,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/what-happens-when-you-sell-a-1031-exchange-property/",
@@ -2390,8 +2390,8 @@
      "imps": 170,
      "clicks": 0,
      "pos": 39.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/multiple-properties-1031-exchange/",
@@ -2944,8 +2944,8 @@
      "imps": 5,
      "clicks": 0,
      "pos": 7.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-2-year-rule/",
@@ -3721,7 +3721,7 @@
      "clicks": 0,
      "pos": 19.2,
      "cat": "DST",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/10-reasons-to-consider-a-dst-1031-exchange/",
@@ -3795,8 +3795,8 @@
      "imps": 103,
      "clicks": 0,
      "pos": 57.4,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/replacement-property-identification/",
@@ -3804,7 +3804,7 @@
      "clicks": 0,
      "pos": 49.3,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -5296,8 +5296,8 @@
      "imps": 106,
      "clicks": 0,
      "pos": 58.4,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -5313,7 +5313,7 @@
      "clicks": 0,
      "pos": 68.3,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/improvement-1031-exchange/",
@@ -6194,7 +6194,7 @@
      "clicks": 0,
      "pos": 20.1,
      "cat": "DST",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/dst-properties/",
@@ -6458,8 +6458,8 @@
      "imps": 271,
      "clicks": 0,
      "pos": 60.9,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -6921,8 +6921,8 @@
      "imps": 5,
      "clicks": 0,
      "pos": 92.2,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/featured-video-what-is-an-upreit-or-721-exchange/",
@@ -7013,7 +7013,7 @@
      "clicks": 0,
      "pos": 15.2,
      "cat": "DST",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/",
@@ -7543,7 +7543,7 @@
      "clicks": 0,
      "pos": 9,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     }
    ],
    "cross": true,
@@ -8310,8 +8310,8 @@
      "imps": 64,
      "clicks": 0,
      "pos": 55.4,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/identify-properties-online-for-your-real-estate-exchange/",
@@ -8658,8 +8658,8 @@
      "imps": 32,
      "clicks": 0,
      "pos": 31.2,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/guide-to-like-kind-exchanges/",
@@ -8699,7 +8699,7 @@
      "clicks": 0,
      "pos": 19,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/tips-for-selecting-1031-investment-properties-2/",
@@ -9579,8 +9579,8 @@
      "imps": 147,
      "clicks": 0,
      "pos": 24.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -10287,7 +10287,7 @@
      "clicks": 0,
      "pos": 25.1,
      "cat": "DST",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/dst-properties/",
@@ -11143,7 +11143,7 @@
      "clicks": 0,
      "pos": 14.8,
      "cat": "DST",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/10-reasons-to-consider-a-dst-1031-exchange/",
@@ -11644,8 +11644,8 @@
      "imps": 70,
      "clicks": 0,
      "pos": 60.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-improvement-exchange-property-already-owned/",
@@ -11885,8 +11885,8 @@
      "imps": 113,
      "clicks": 0,
      "pos": 29.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -11905,7 +11905,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 202
   },
@@ -12075,8 +12075,8 @@
      "imps": 1,
      "clicks": 0,
      "pos": 99,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     }
    ],
    "cross": true,
@@ -12110,11 +12110,11 @@
      "imps": 100,
      "clicks": 0,
      "pos": 21.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 201
   },
@@ -12223,8 +12223,8 @@
      "imps": 112,
      "clicks": 0,
      "pos": 44.3,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/what-happens-when-you-sell-a-1031-exchange-property/",
@@ -12432,8 +12432,8 @@
      "imps": 116,
      "clicks": 0,
      "pos": 40.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -12452,7 +12452,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 195
   },
@@ -12622,8 +12622,8 @@
      "imps": 13,
      "clicks": 0,
      "pos": 81.2,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/exchange-alternatives-with-upreits-and-721-exchanges/",
@@ -12922,8 +12922,8 @@
      "imps": 93,
      "clicks": 0,
      "pos": 60.5,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -13053,8 +13053,8 @@
      "imps": 4,
      "clicks": 0,
      "pos": 98.3,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/reit-investing-for-beginners/",
@@ -13163,8 +13163,8 @@
      "imps": 64,
      "clicks": 0,
      "pos": 29.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/education-center/guide-to-1031-exchanges/",
@@ -13408,15 +13408,15 @@
      "clicks": 0,
      "pos": 45.4,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/converting-1031-exchange-to-principal-residence/",
      "imps": 41,
      "clicks": 0,
      "pos": 70.9,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -13507,7 +13507,7 @@
      "clicks": 0,
      "pos": 29.8,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/education-center/1031-exchange-timeline/",
@@ -13576,8 +13576,8 @@
      "imps": 125,
      "clicks": 0,
      "pos": 30.3,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -13596,7 +13596,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 180
   },
@@ -13911,8 +13911,8 @@
      "imps": 141,
      "clicks": 0,
      "pos": 14.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -13931,7 +13931,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 177
   },
@@ -14787,8 +14787,8 @@
      "imps": 40,
      "clicks": 0,
      "pos": 89,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/multiple-properties-1031-exchange/",
@@ -15740,8 +15740,8 @@
      "imps": 120,
      "clicks": 0,
      "pos": 16.9,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -15760,7 +15760,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 164
   },
@@ -15799,8 +15799,8 @@
      "imps": 20,
      "clicks": 0,
      "pos": 86.9,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -15925,8 +15925,8 @@
      "imps": 83,
      "clicks": 0,
      "pos": 47.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -15937,7 +15937,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 162
   },
@@ -16097,8 +16097,8 @@
      "imps": 83,
      "clicks": 0,
      "pos": 22.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -16109,7 +16109,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 160
   },
@@ -16338,8 +16338,8 @@
      "imps": 5,
      "clicks": 0,
      "pos": 92.4,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-2-year-rule/",
@@ -16756,8 +16756,8 @@
      "imps": 19,
      "clicks": 0,
      "pos": 88.9,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -17487,11 +17487,11 @@
      "imps": 69,
      "clicks": 0,
      "pos": 28.7,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 146
   },
@@ -17881,8 +17881,8 @@
      "imps": 15,
      "clicks": 0,
      "pos": 85.3,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/how-to-use-401k-to-invest-in-real-estate/",
@@ -18141,8 +18141,8 @@
      "imps": 3,
      "clicks": 0,
      "pos": 49,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-2-year-rule/",
@@ -18184,8 +18184,8 @@
      "imps": 103,
      "clicks": 0,
      "pos": 16.2,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -18204,7 +18204,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 141
   },
@@ -18251,8 +18251,8 @@
      "imps": 14,
      "clicks": 0,
      "pos": 79.5,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -18302,8 +18302,8 @@
      "imps": 56,
      "clicks": 0,
      "pos": 34.7,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/navigating-1031-exchanges-recording-and-compliance/",
@@ -18581,8 +18581,8 @@
      "imps": 61,
      "clicks": 0,
      "pos": 47.2,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/replacement-property-identification/",
@@ -18590,7 +18590,7 @@
      "clicks": 0,
      "pos": 40.4,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -18724,7 +18724,7 @@
      "clicks": 0,
      "pos": 42.8,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -18739,8 +18739,8 @@
      "imps": 8,
      "clicks": 0,
      "pos": 57.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/education-center/1031-exchange-timeline/",
@@ -18900,8 +18900,8 @@
      "imps": 107,
      "clicks": 0,
      "pos": 24.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -18920,7 +18920,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 133
   },
@@ -19168,8 +19168,8 @@
      "imps": 2,
      "clicks": 0,
      "pos": 92,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/",
@@ -19219,8 +19219,8 @@
      "imps": 127,
      "clicks": 0,
      "pos": 17.1,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -19239,7 +19239,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 131
   },
@@ -19949,7 +19949,7 @@
      "clicks": 0,
      "pos": 23.7,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/education-center/1031-exchange-timeline/",
@@ -20762,8 +20762,8 @@
      "imps": 52,
      "clicks": 0,
      "pos": 62.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -21441,7 +21441,7 @@
      "clicks": 0,
      "pos": 39.7,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/navigating-1031-exchanges-recording-and-compliance/",
@@ -21657,8 +21657,8 @@
      "imps": 38,
      "clicks": 0,
      "pos": 62.1,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/replacement-property-identification/",
@@ -21666,7 +21666,7 @@
      "clicks": 0,
      "pos": 47.7,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -22280,7 +22280,7 @@
      "clicks": 0,
      "pos": 69.4,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/education-center/1031-exchange-services/",
@@ -22354,11 +22354,11 @@
      "imps": 50,
      "clicks": 0,
      "pos": 39,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 115
   },
@@ -22464,8 +22464,8 @@
      "imps": 140,
      "clicks": 0,
      "pos": 46.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -22492,7 +22492,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": true,
+   "cross": false,
    "pillarLoses": true,
    "atStake": 114
   },
@@ -22732,8 +22732,8 @@
      "imps": 4,
      "clicks": 0,
      "pos": 88,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-2-year-rule/",
@@ -22976,11 +22976,11 @@
      "imps": 55,
      "clicks": 0,
      "pos": 30.1,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 111
   },
@@ -23019,8 +23019,8 @@
      "imps": 8,
      "clicks": 0,
      "pos": 73.3,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/exchange-alternatives-with-upreits-and-721-exchanges/",
@@ -23180,8 +23180,8 @@
      "imps": 107,
      "clicks": 0,
      "pos": 13.9,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -23200,7 +23200,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 109
   },
@@ -23231,8 +23231,8 @@
      "imps": 47,
      "clicks": 0,
      "pos": 26.3,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/multiple-properties-1031-exchange/",
@@ -23274,8 +23274,8 @@
      "imps": 3,
      "clicks": 0,
      "pos": 83,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/what-is-not-allowed-in-a-1031-exchange/",
@@ -23387,8 +23387,8 @@
      "imps": 68,
      "clicks": 0,
      "pos": 37.3,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -23420,7 +23420,7 @@
      "clicks": 0,
      "pos": 24.7,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/education-center/guide-to-1031-exchanges/",
@@ -23712,7 +23712,7 @@
      "clicks": 0,
      "pos": 51.7,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/establishing-a-replacement-property-backup-plan/",
@@ -24143,8 +24143,8 @@
      "imps": 41,
      "clicks": 0,
      "pos": 28,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchanges-in-commercial-real-estate/",
@@ -24288,8 +24288,8 @@
      "imps": 12,
      "clicks": 0,
      "pos": 77.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/multiple-properties-1031-exchange/",
@@ -24404,7 +24404,7 @@
      "clicks": 0,
      "pos": 15.8,
      "cat": "DST",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/dst-properties/",
@@ -25095,8 +25095,8 @@
      "imps": 50,
      "clicks": 0,
      "pos": 71.4,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/vacation-homes-tax-deferred-1031-exchanges/",
@@ -25115,7 +25115,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": true,
+   "cross": false,
    "pillarLoses": false,
    "atStake": 98
   },
@@ -25181,8 +25181,8 @@
      "imps": 75,
      "clicks": 0,
      "pos": 20.2,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/drop-and-swap-1031-exchange/",
@@ -25222,7 +25222,7 @@
      "clicks": 0,
      "pos": 59,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/education-center/guide-to-1031-exchanges/",
@@ -25291,8 +25291,8 @@
      "imps": 54,
      "clicks": 0,
      "pos": 83.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -25319,7 +25319,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": true,
+   "cross": false,
    "pillarLoses": false,
    "atStake": 96
   },
@@ -25781,8 +25781,8 @@
      "imps": 62,
      "clicks": 0,
      "pos": 22.5,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -25801,7 +25801,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 95
   },
@@ -25876,7 +25876,7 @@
      "clicks": 0,
      "pos": 18.3,
      "cat": "DST",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/1031-strategies-for-high-net-investors/",
@@ -26111,8 +26111,8 @@
      "imps": 22,
      "clicks": 0,
      "pos": 58.8,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -26462,8 +26462,8 @@
      "imps": 81,
      "clicks": 0,
      "pos": 13.7,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/5-year-holding-rule-1031-exchanges/",
@@ -26482,7 +26482,7 @@
      "tier": null
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 92
   },
@@ -27358,8 +27358,8 @@
      "imps": 2,
      "clicks": 0,
      "pos": 82.5,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchanges-in-commercial-real-estate/",
@@ -27582,7 +27582,7 @@
      "clicks": 0,
      "pos": 33.5,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/featured-video-1031-exchanges-rules-and-timelines/",
@@ -27914,7 +27914,7 @@
      "clicks": 0,
      "pos": 33.7,
      "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "tier": "redirect"
     },
     {
      "path": "/types-of-real-estate-1031-exchanges/",
@@ -28152,8 +28152,8 @@
      "imps": 17,
      "clicks": 0,
      "pos": 68,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/identify-properties-online-for-your-real-estate-exchange/",
@@ -28922,8 +28922,8 @@
      "imps": 69,
      "clicks": 0,
      "pos": 27.7,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -28942,7 +28942,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 84
   },
@@ -29212,8 +29212,8 @@
      "imps": 78,
      "clicks": 0,
      "pos": 20.6,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -29240,7 +29240,7 @@
      "tier": "fanout"
     }
    ],
-   "cross": false,
+   "cross": true,
    "pillarLoses": false,
    "atStake": 83
   },
@@ -29845,8 +29845,8 @@
      "imps": 127,
      "clicks": 0,
      "pos": 46.2,
-     "cat": "1031 Exchange Rules",
-     "tier": "fanout"
+     "cat": "1031 Exchange",
+     "tier": "redirect"
     },
     {
      "path": "/1031-exchange-primary-residence/",
@@ -29873,7 +29873,7 @@
      "tier": "redirect"
     }
    ],
-   "cross": true,
+   "cross": false,
    "pillarLoses": false,
    "atStake": 80
   },
