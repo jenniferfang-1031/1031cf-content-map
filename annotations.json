@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-07T23:00:05.307Z",
+ "updated": "2026-12-10T18:26:28.873Z",
  "author": "Jennifer",
  "statuses": [
   {
@@ -815,13 +815,27 @@
    "f": {
     "status": "2026-12-07T23:00:05.306Z"
    },
+   "updated": "2026-12-07T23:00:05.306Z",
    "status": "published",
    "labels": [],
    "target": "",
    "cluster": "",
    "tier": "",
+   "offFlags": []
+  },
+  "/investing-in-senior-housing-what-you-need-to-know/": {
+   "comments": [],
+   "delc": [],
+   "f": {
+    "cluster": "2026-12-10T18:26:28.872Z"
+   },
+   "status": "",
+   "labels": [],
+   "target": "",
+   "cluster": "Press Mentions",
+   "tier": "",
    "offFlags": [],
-   "updated": "2026-12-07T23:00:05.306Z"
+   "updated": "2026-12-10T18:26:28.872Z"
   }
  },
  "live": {
